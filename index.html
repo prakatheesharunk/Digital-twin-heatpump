@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Pump Digital Twin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <h2>Digital Twin</h2>
+                    <span>7-Ton Heat Pump</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard Overview</span>
+                </li>
+                <li class="nav-item" data-page="monitoring">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Real-Time Monitoring</span>
+                </li>
+                <li class="nav-item" data-page="control">
+                    <span class="nav-icon">🎛️</span>
+                    <span class="nav-label">Control Panel</span>
+                </li>
+                <li class="nav-item" data-page="status">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-label">System Status</span>
+                </li>
+                <li class="nav-item" data-page="analytics">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-label">Performance Analytics</span>
+                </li>
+                <li class="nav-item" data-page="faults">
+                    <span class="nav-icon">⚠️</span>
+                    <span class="nav-label">Fault Detection</span>
+                </li>
+                <li class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="page-header">
+                <div class="breadcrumb">
+                    <span id="current-page-title">Dashboard Overview</span>
+                </div>
+                <div class="header-status">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+            </header>
+
+            <!-- Page 1: Dashboard Overview -->
+            <main class="page-content" id="dashboard-page">
+                <div class="page-grid dashboard-grid">
+                    <!-- System Information Card -->
+                    <div class="widget system-info">
+                        <h3>System Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Model</span>
+                                <span class="info-value">7-Ton Variable Speed</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Capacity</span>
+                                <span class="info-value">84,000 BTU/hr</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Refrigerant</span>
+                                <span class="info-value">R-410A</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Status</span>
+                                <span class="info-value status-running">Running</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Performance Indicators -->
+                    <div class="widget kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="kpi-cop">4.2</div>
+                            <div class="kpi-label">Current COP</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="kpi-power">6.3</div>
+                            <div class="kpi-label">Power (kW)</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="kpi-efficiency">87</div>
+                            <div class="kpi-label">Efficiency (%)</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="kpi-uptime">98.5</div>
+                            <div class="kpi-label">Uptime (%)</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Status -->
+                    <div class="widget">
+                        <h3>Quick Status</h3>
+                        <div class="status-grid">
+                            <div class="status-item">
+                                <div class="status-indicator online" id="compressor-status"></div>
+                                <span>Compressor</span>
+                                <span id="compressor-text">Running</span>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-indicator online" id="fan-status"></div>
+                                <span>Fan</span>
+                                <span id="fan-text">Running</span>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-indicator online" id="defrost-status"></div>
+                                <span>Defrost</span>
+                                <span id="defrost-text">Inactive</span>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-indicator online" id="system-status"></div>
+                                <span>System</span>
+                                <span id="system-text">Online</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Performance Chart -->
+                    <div class="widget">
+                        <h3>Daily Performance Summary</h3>
+                        <div class="chart-container" style="position: relative; height: 200px;">
+                            <canvas id="daily-performance-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Alerts -->
+                    <div class="widget">
+                        <h3>Recent Alerts</h3>
+                        <div class="alert-panel">
+                            <div class="alert-header">
+                                <div class="alert-status normal" id="alert-status">Normal</div>
+                                <span id="alert-count">0 Alerts</span>
+                            </div>
+                            <div class="alert-list" id="alert-list">
+                                <div class="alert-item normal">System operating normally</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Page 2: Real-Time Monitoring (COMPLETELY FIXED VERSION) -->
+            <main class="page-content hidden" id="monitoring-page">
+                <div class="page-grid monitoring-grid">
+                    <!-- COP Trend Chart -->
+                    <div class="widget">
+                        <h3>COP Trend</h3>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="copChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Temperature Monitoring Chart -->
+                    <div class="widget">
+                        <h3>Temperature Monitoring</h3>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="temperatureChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Pressure Monitoring Chart -->
+                    <div class="widget">
+                        <h3>Pressure Monitoring</h3>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="pressureChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Power Consumption Chart -->
+                    <div class="widget">
+                        <h3>Power Consumption</h3>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="powerChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Water Flow & Temperature Gauges -->
+                    <div class="widget">
+                        <h3>Water Flow & Temperature</h3>
+                        <div class="gauge-container">
+                            <div class="gauge-wrapper">
+                                <div class="chart-container" style="position: relative; height: 180px;">
+                                    <canvas id="waterFlowGauge"></canvas>
+                                </div>
+                                <div class="gauge-value" id="flow-value">19.2 GPM</div>
+                                <span class="gauge-label">Flow Rate</span>
+                            </div>
+                            <div class="gauge-wrapper">
+                                <div class="chart-container" style="position: relative; height: 180px;">
+                                    <canvas id="waterTempGauge"></canvas>
+                                </div>
+                                <div class="gauge-value" id="temp-value">45.0°C</div>
+                                <span class="gauge-label">Supply Temperature</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- System Efficiency Chart -->
+                    <div class="widget">
+                        <h3>System Efficiency</h3>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="efficiencyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Page 3: Control Panel -->
+            <main class="page-content hidden" id="control-page">
+                <div class="control-sections">
+                    <div class="control-card">
+                        <h3>Temperature Control</h3>
+                        <div class="control-group">
+                            <label for="setpoint-temp">Setpoint Temperature</label>
+                            <input type="range" id="setpoint-temp" min="18" max="25" value="21" step="0.5">
+                            <span class="control-value" id="setpoint-value">21.0°C</span>
+                        </div>
+                        <div class="control-group">
+                            <label for="supply-water-temp">Supply Water Temperature</label>
+                            <input type="range" id="supply-water-temp" min="35" max="60" value="45" step="1">
+                            <span class="control-value" id="supply-water-value">45°C</span>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <h3>Speed Control</h3>
+                        <div class="control-group">
+                            <label for="compressor-speed">Compressor Speed</label>
+                            <input type="range" id="compressor-speed" min="20" max="100" value="70" step="5">
+                            <span class="control-value" id="compressor-value">70%</span>
+                        </div>
+                        <div class="control-group">
+                            <label for="fan-speed">Fan Speed</label>
+                            <input type="range" id="fan-speed" min="30" max="100" value="80" step="5">
+                            <span class="control-value" id="fan-value">80%</span>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <h3>Operation Settings</h3>
+                        <div class="control-group">
+                            <label for="operating-mode">Operating Mode</label>
+                            <select id="operating-mode" class="form-control">
+                                <option value="Auto" selected>Auto</option>
+                                <option value="Heating">Heating</option>
+                                <option value="Cooling">Cooling</option>
+                                <option value="Off">Off</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="defrost-interval">Defrost Interval</label>
+                            <input type="range" id="defrost-interval" min="30" max="120" value="60" step="10">
+                            <span class="control-value" id="defrost-value">60 min</span>
+                        </div>
+                        <div class="control-group">
+                            <label for="hysteresis">Hysteresis</label>
+                            <input type="range" id="hysteresis" min="1" max="5" value="2" step="0.5">
+                            <span class="control-value" id="hysteresis-value">2.0°C</span>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <h3>Control Actions</h3>
+                        <div class="button-group">
+                            <button class="btn btn--primary" id="apply-changes">Apply Changes</button>
+                            <button class="btn btn--secondary" id="reset-defaults">Reset to Defaults</button>
+                        </div>
+                        <div class="parameter-log">
+                            <h4>Recent Changes</h4>
+                            <div class="log-list" id="parameter-log">
+                                <div class="log-item">System initialized with default parameters</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Page 4: System Status -->
+            <main class="page-content hidden" id="status-page">
+                <div class="page-grid status-grid">
+                    <div class="widget">
+                        <h3>Component Status</h3>
+                        <div class="component-list">
+                            <div class="component-item">
+                                <div class="component-info">
+                                    <span class="component-name">Compressor</span>
+                                    <span class="component-status running">Running</span>
+                                </div>
+                                <div class="component-details">
+                                    <span>Speed: <span id="comp-speed-display">70%</span></span>
+                                    <span>Runtime: <span id="comp-runtime">124.5h</span></span>
+                                </div>
+                            </div>
+                            <div class="component-item">
+                                <div class="component-info">
+                                    <span class="component-name">Condenser Fan</span>
+                                    <span class="component-status running">Running</span>
+                                </div>
+                                <div class="component-details">
+                                    <span>Speed: <span id="fan-speed-display">80%</span></span>
+                                    <span>Runtime: <span id="fan-runtime">124.2h</span></span>
+                                </div>
+                            </div>
+                            <div class="component-item">
+                                <div class="component-info">
+                                    <span class="component-name">Water Pump</span>
+                                    <span class="component-status running">Running</span>
+                                </div>
+                                <div class="component-details">
+                                    <span>Flow: <span id="water-flow-display">19.2 GPM</span></span>
+                                    <span>Runtime: <span id="pump-runtime">124.7h</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <h3>System Vitals</h3>
+                        <div class="vitals-grid">
+                            <div class="vital-item">
+                                <span class="vital-label">Low Pressure</span>
+                                <span class="vital-value" id="low-pressure-display">10.2 bar</span>
+                            </div>
+                            <div class="vital-item">
+                                <span class="vital-label">High Pressure</span>
+                                <span class="vital-value" id="high-pressure-display">25.8 bar</span>
+                            </div>
+                            <div class="vital-item">
+                                <span class="vital-label">Evaporator Temp</span>
+                                <span class="vital-value" id="evap-temp-display">12.5°C</span>
+                            </div>
+                            <div class="vital-item">
+                                <span class="vital-label">Condenser Temp</span>
+                                <span class="vital-value" id="cond-temp-display">48.2°C</span>
+                            </div>
+                            <div class="vital-item">
+                                <span class="vital-label">Power Factor</span>
+                                <span class="vital-value" id="power-factor-display">0.92</span>
+                            </div>
+                            <div class="vital-item">
+                                <span class="vital-label">Current</span>
+                                <span class="vital-value" id="current-display">28.5A</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <h3>System Logs</h3>
+                        <div class="log-panel">
+                            <div class="log-list" id="system-logs">
+                                <div class="log-entry">
+                                    <span class="log-time">18:35:22</span>
+                                    <span class="log-message">System operating normally</span>
+                                </div>
+                                <div class="log-entry">
+                                    <span class="log-time">18:30:15</span>
+                                    <span class="log-message">Defrost cycle completed</span>
+                                </div>
+                                <div class="log-entry">
+                                    <span class="log-time">18:25:10</span>
+                                    <span class="log-message">Temperature setpoint changed to 21°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Page 5: Performance Analytics -->
+            <main class="page-content hidden" id="analytics-page">
+                <div class="page-grid analytics-grid">
+                    <div class="widget">
+                        <h3>Performance Trends</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="performance-trends-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="widget">
+                        <h3>Energy Consumption</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="energy-consumption-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="widget">
+                        <h3>Key Metrics</h3>
+                        <div class="metrics-table">
+                            <div class="metric-row">
+                                <span class="metric-label">Average COP</span>
+                                <span class="metric-value">4.18</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Daily Energy</span>
+                                <span class="metric-value">151.2 kWh</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Efficiency</span>
+                                <span class="metric-value">87.3%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">Runtime</span>
+                                <span class="metric-value">22.1 hrs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Page 6: Fault Detection -->
+            <main class="page-content hidden" id="faults-page">
+                <div class="page-grid faults-grid">
+                    <div class="widget">
+                        <h3>Current Alerts</h3>
+                        <div class="alerts-panel">
+                            <div class="alert-summary">
+                                <div class="alert-type critical">
+                                    <span class="alert-count">0</span>
+                                    <span class="alert-label">Critical</span>
+                                </div>
+                                <div class="alert-type warning">
+                                    <span class="alert-count">1</span>
+                                    <span class="alert-label">Warning</span>
+                                </div>
+                                <div class="alert-type info">
+                                    <span class="alert-count">2</span>
+                                    <span class="alert-label">Info</span>
+                                </div>
+                            </div>
+                            <div class="alerts-list" id="current-alerts">
+                                <div class="alert-item warning">Condenser temperature approaching upper limit</div>
+                                <div class="alert-item info">Defrost cycle completed successfully</div>
+                                <div class="alert-item info">System operating within normal parameters</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <h3>Diagnostic Tools</h3>
+                        <div class="diagnostic-tools">
+                            <button class="btn btn--primary diagnostic-btn">Run System Self-Test</button>
+                            <button class="btn btn--secondary diagnostic-btn">Component Health Check</button>
+                            <button class="btn btn--secondary diagnostic-btn">Performance Analysis</button>
+                        </div>
+                        <div class="diagnostic-results">
+                            <h4>Last Diagnostic Results</h4>
+                            <div class="result-item">
+                                <span class="result-label">Overall Health</span>
+                                <span class="result-value good">Good</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Compressor Health</span>
+                                <span class="result-value good">95%</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Next Service</span>
+                                <span class="result-value">45 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Page 7: Settings -->
+            <main class="page-content hidden" id="settings-page">
+                <div class="settings-sections">
+                    <div class="settings-card">
+                        <h3>System Configuration</h3>
+                        <div class="settings-group">
+                            <label>Heat Pump Model</label>
+                            <input type="text" class="form-control" value="7-Ton Variable Speed" readonly>
+                        </div>
+                        <div class="settings-group">
+                            <label>Installation Date</label>
+                            <input type="date" class="form-control" value="2024-01-15">
+                        </div>
+                        <div class="settings-group">
+                            <label>Service Interval (days)</label>
+                            <input type="number" class="form-control" value="90" min="30" max="365">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Alert Settings</h3>
+                        <div class="settings-group">
+                            <label>
+                                <input type="checkbox" checked> Enable Temperature Alerts
+                            </label>
+                        </div>
+                        <div class="settings-group">
+                            <label>
+                                <input type="checkbox" checked> Enable Pressure Alerts
+                            </label>
+                        </div>
+                        <div class="settings-group">
+                            <label>
+                                <input type="checkbox" checked> Enable Efficiency Alerts
+                            </label>
+                        </div>
+                        <div class="settings-group">
+                            <label>Alert Email</label>
+                            <input type="email" class="form-control" placeholder="alerts@company.com">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Display Settings</h3>
+                        <div class="settings-group">
+                            <label>Temperature Units</label>
+                            <select class="form-control" id="temp-units">
+                                <option value="celsius" selected>Celsius (°C)</option>
+                                <option value="fahrenheit">Fahrenheit (°F)</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label>Pressure Units</label>
+                            <select class="form-control" id="pressure-units">
+                                <option value="bar" selected>Bar</option>
+                                <option value="psi">PSI</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label>Auto-refresh Rate</label>
+                            <select class="form-control" id="refresh-rate">
+                                <option value="3000" selected>3 seconds</option>
+                                <option value="5000">5 seconds</option>
+                                <option value="10000">10 seconds</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Data Management</h3>
+                        <div class="settings-group">
+                            <label>Data Retention (days)</label>
+                            <input type="number" class="form-control" value="365" min="30" max="1095">
+                        </div>
+                        <div class="settings-group">
+                            <button class="btn btn--secondary">Export Data</button>
+                            <button class="btn btn--secondary">Import Configuration</button>
+                        </div>
+                        <div class="settings-group">
+                            <button class="btn btn--primary">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
